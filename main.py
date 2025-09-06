@@ -5,11 +5,15 @@ from textblob import TextBlob
 from colorama import init, Fore
 import time
 import sys
+import random
 
 #initialize colorama
 init(autoreset=True)
+file = "imdb_top_1000.csv"
+def random_movie():
+    return movies_df.sample(1).iloc[0]
 #load and process the data
-def load_data(filepath="imdb_top_1000.csv"):
+def load_data(filepath=file):
     try:
         df = pd.read_csv(filepath)
         df['combined_features'] = df['Genre'].fillna('') + " " + df["Overview"].fillna('')
@@ -139,6 +143,12 @@ def main():
     name = input(Fore.YELLOW + "What is your name? ").strip()
     print(f"\n{Fore.GREEN}Great to meet you, {name}!\n")
     handle_AI(name)
-
-if __name__ == "__main__":
-    main()
+while True:    
+    choice = input(Fore.GREEN+"Would you like to get a random movie choice or an AI-based suggestion? (random/AI) ").lower()
+    if choice == "random":
+        randommovie = random_movie()
+        print("Your movie suggestion is:")
+        print(Fore.BLUE+f"Movie: {randommovie['Series_Title']}, Genre: {randommovie['Genre']}, Rating: {randommovie['IMDB_Rating']}, Overview: {randommovie['Overview']}")
+    elif choice == "ai":
+        if __name__ == "__main__":
+            main()
